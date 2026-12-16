@@ -61,8 +61,10 @@ Bug reports and pull requests are welcome on
 to reproduce it, the app version and your device and Android version.
 
 Sign off your commits (`git commit -s`, [DCO](https://developercertificate.org/)). Every file
-carries an SPDX header; CI runs [REUSE](https://reuse.software/), Spotless, detekt, Android Lint
-and the unit tests on each pull request. `./gradlew spotlessApply` fixes formatting.
+carries an SPDX header; CI runs [REUSE](https://reuse.software/), Spotless, detekt, Konsist,
+dependencyGuard, Android Lint and the unit tests on each pull request. `./gradlew spotlessApply`
+fixes formatting; after changing a dependency, run `./gradlew dependencyGuardBaseline` and commit
+the result.
 
 ## Credits
 

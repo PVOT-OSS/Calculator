@@ -1,0 +1,7 @@
+# What's changed
+- Fix 0 to a negative power giving 0 instead of an error
+- Say "Number too large" for huge factorials
+- Fix cut-off numbers on small screens, in split screen and on foldables
+- Keep the keypad clear of the camera cutout in landscape
+- Dark theme for the licences page
+- New look for menus and dialogs, and the system font

@@ -6,13 +6,13 @@ Name: Calculator
 Summary: An exact calculator that scrolls any answer to as many digits as you like
 License: Apache-2.0
 AuthorName: Saalim Quadri
-SourceCode: https://github.com/PVOT-OSS/PvotCalculator
-IssueTracker: https://github.com/PVOT-OSS/PvotCalculator/issues
+SourceCode: https://github.com/PVOT-OSS/Calculator
+IssueTracker: https://github.com/PVOT-OSS/Calculator/issues
 WebSite: ""
 Categories:
   - Calculator
-CurrentVersion: "1.0.1"
-CurrentVersionCode: 10001
+CurrentVersion: "1.1.0"
+CurrentVersionCode: 10100
 Description: |
   Calculator gives exact answers: numbers like √2, π and e stay exact while
   you work, and you can scroll any result for as many digits as you want.
@@ -20,12 +20,12 @@ Description: |
   and tablets in portrait and landscape.
 
 RepoType: git
-Repo: https://github.com/PVOT-OSS/PvotCalculator.git
+Repo: https://github.com/PVOT-OSS/Calculator.git
 
 Builds:
-  - versionName: 1.0.1
-    versionCode: 10001
-    commit: v1.0.1
+  - versionName: 1.1.0
+    versionCode: 10100
+    commit: v1.1.0
     subdir: app
     gradle:
       - yes

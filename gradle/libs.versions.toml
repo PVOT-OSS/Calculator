@@ -6,7 +6,6 @@
 [versions]
 agp = "9.5.1"
 kotlin = "2.4.21"
-gridlayout = "1.0.0"
 material = "1.14.0"
 webkit = "1.7.0-alpha02"
 pvot = "1.0.0"
@@ -18,7 +17,6 @@ detekt = "2.0.0-alpha.6"
 composeRules = "0.6.8"
 
 [libraries]
-androidx-gridlayout = { group = "androidx.gridlayout", name = "gridlayout", version.ref = "gridlayout" }
 androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 pvot-design-system-views = { group = "com.prauga.pvot", name = "design-system-views", version.ref = "pvot" }

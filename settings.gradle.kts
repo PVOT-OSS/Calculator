@@ -37,4 +37,6 @@ include(":app")
 
 include(":crcalc")
 
+include(":quality:konsist")
+
 if (file("PvotLib/settings.gradle.kts").exists()) includeBuild("PvotLib")

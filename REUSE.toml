@@ -35,3 +35,9 @@ path = "crcalc/src/**/*.java"
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["2015 The Android Open Source Project", "1999 Silicon Graphics, Inc.", "2001-2002 Hewlett-Packard Company"]
 SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-CRCalc"
+
+[[annotations]]
+path = ["*/dependencies/*.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Saalim Quadri <danascape@gmail.com>"
+SPDX-License-Identifier = "Apache-2.0"

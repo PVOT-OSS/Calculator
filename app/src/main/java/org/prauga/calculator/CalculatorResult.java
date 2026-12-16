@@ -10,7 +10,6 @@ import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Build;
 import androidx.annotation.IntDef;
@@ -274,14 +273,7 @@ public class CalculatorResult extends AlignedTextView implements MenuItem.OnMenu
         final int height = MeasureSpec.getSize(heightMeasureSpec);
         if (height > 0) {
             fitVerticalPaddingToHeight(height);
-        }
-        final int textHeight = height - getPaddingTop() - getPaddingBottom();
-        if (textHeight > 0) {
-            final Paint paint = new Paint(getPaint());
-            paint.setTextSize(mMaxTextSize);
-            final Paint.FontMetrics metrics = paint.getFontMetrics();
-            final float lineHeightPerTextSize = (metrics.descent - metrics.ascent) / mMaxTextSize;
-            final float textSize = Math.min(mMaxTextSize, textHeight / lineHeightPerTextSize);
+            final float textSize = Math.min(mMaxTextSize, getTextSizeLimitForHeight(height));
             if (getTextSize() != textSize) {
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
             }

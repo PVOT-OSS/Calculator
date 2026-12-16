@@ -10,7 +10,6 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Build;
 import android.text.Layout;
@@ -45,7 +44,6 @@ public class CalculatorFormula extends AlignedTextView implements MenuItem.OnMen
     private final ClipboardManager mClipboardManager;
 
     private int mWidthConstraint = -1;
-    private static final float REFERENCE_TEXT_SIZE = 100f;
     private float mHeightLimitTextSize = Float.MAX_VALUE;
     private ActionMode mActionMode;
     private ActionMode.Callback mPasteActionModeCallback;
@@ -89,10 +87,7 @@ public class CalculatorFormula extends AlignedTextView implements MenuItem.OnMen
         final int height = MeasureSpec.getSize(heightMeasureSpec);
         if (height > 0) {
             fitVerticalPaddingToHeight(height);
-        }
-        final int textHeight = height - getPaddingTop() - getPaddingBottom();
-        if (textHeight > 0) {
-            mHeightLimitTextSize = textHeight / getLineHeightPerTextSize();
+            mHeightLimitTextSize = getTextSizeLimitForHeight(height);
         }
 
         if (!isLaidOut()) {
@@ -161,13 +156,6 @@ public class CalculatorFormula extends AlignedTextView implements MenuItem.OnMen
 
     public float getMaximumTextSize() {
         return Math.min(mMaximumTextSize, mHeightLimitTextSize);
-    }
-
-    private float getLineHeightPerTextSize() {
-        mTempPaint.set(getPaint());
-        mTempPaint.setTextSize(REFERENCE_TEXT_SIZE);
-        final Paint.FontMetrics metrics = mTempPaint.getFontMetrics();
-        return (metrics.descent - metrics.ascent) / REFERENCE_TEXT_SIZE;
     }
 
     public float getVariableTextSize(CharSequence text) {

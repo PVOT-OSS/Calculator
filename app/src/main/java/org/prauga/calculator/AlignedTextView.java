@@ -20,9 +20,13 @@ public class AlignedTextView extends AppCompatTextView {
 
     private static final String LATIN_CAPITAL_LETTER = "H";
     private static final float MAX_VERTICAL_PADDING_FRACTION = 0.4f;
+    private static final float REFERENCE_TEXT_SIZE = 100f;
 
     // temporary rect for use during layout
     private final Rect mTempRect = new Rect();
+
+    private final Paint mReferencePaint = new Paint();
+    private final Paint.FontMetrics mReferenceMetrics = new Paint.FontMetrics();
 
     private int mTopPaddingOffset;
     private int mBottomPaddingOffset;
@@ -57,6 +61,15 @@ public class AlignedTextView extends AppCompatTextView {
         if (top != getPaddingTop() || bottom != getPaddingBottom()) {
             setPadding(getPaddingLeft(), top, getPaddingRight(), bottom);
         }
+    }
+
+    protected float getTextSizeLimitForHeight(int height) {
+        mReferencePaint.set(getPaint());
+        mReferencePaint.setTextSize(REFERENCE_TEXT_SIZE);
+        mReferencePaint.getFontMetrics(mReferenceMetrics);
+        final float lineHeight = mReferenceMetrics.descent - mReferenceMetrics.ascent;
+        final int textHeight = height - getPaddingTop() - getPaddingBottom();
+        return textHeight * REFERENCE_TEXT_SIZE / lineHeight;
     }
 
     @Override
